@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vivid · one page</title>
+  <!-- vanilla css (no frameworks) -->
+  <style>
+    /* ---------- RESET / BASE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf9f6;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.5;
+      color: #1e1e2f;
+      scroll-behavior: smooth;
+    }
+
+    /* subtle pattern overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(#d0d0d8 0.8px, transparent 0.8px);
+      background-size: 24px 24px;
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* ---------- TYPOGRAPHY & LINKS ---------- */
+    h1, h2, h3 {
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 8vw, 3.5rem);
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      border-bottom: 4px solid #f3b33d;
+      padding-bottom: 0.25rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: #1e1e2f;
+      font-weight: 500;
+    }
+
+    /* ---------- HEADER / NAV ---------- */
+    header {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #2b2b4f, #4f4f8f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 0.25rem 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #f3b33d;
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ---------- cards, sections ---------- */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 2rem 0 3rem 0;
+    }
+
+    .hero-content {
+      flex: 1 1 300px;
+    }
+
+    .hero-content p {
+      font-size: 1.3rem;
+      color: #3b3b4d;
+      margin: 1rem 0 1.8rem 0;
+    }
+
+    .hero-image {
+      flex: 1 1 300px;
+      background: linear-gradient(145deg, #e5e5f0, #ffffff);
+      border-radius: 60% 40% 40% 60% / 60% 50% 50% 40%;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 30px -15px rgba(0,0,0,0.1);
+    }
+
+    .hero-image span {
+      font-size: 5rem;
+      filter: drop-shadow(0 8px 6px rgba(0,0,0,0.1));
+    }
+
+    .btn {
+      display: inline-block;
+      background: #1e1e2f;
+      color: white;
+      font-weight: 600;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      border: 2px solid #1e1e2f;
+      transition: all 0.2s;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #0b0b14;
+    }
+
+    .btn:hover {
+      background: #2b2b4f;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #0b0b14;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #0b0b14;
+    }
+
+    /* features / cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0;
+    }
+
+    .card {
+      background: #ffffffcc;
+      backdrop-filter: blur(2px);
+      padding: 2rem 1.5rem;
+      border-radius: 36px;
+      border: 1px solid #f0f0fa;
+      transition: transform 0.15s ease, box-shadow 0.2s;
+      box-shadow: 0 15px 30px -20px rgba(0,0,0,0.2);
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+      background: white;
+      border-color: #f3b33d;
+      box-shadow: 0 30px 40px -20px #1e1e2f40;
+    }
+
+    .card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: #3b3b4d;
+    }
+
+    /* interactive demo area (vanilla js) */
+    .interactive-box {
+      background: linear-gradient(115deg, #ececff, #ffffff);
+      border-radius: 32px;
+      padding: 2rem 2rem 2.5rem 2rem;
+      margin: 3rem 0;
+      text-align: center;
+      border: 2px dashed #b8b8d0;
+    }
+
+    .click-counter {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0 0.5rem 0;
+    }
+
+    .counter-display {
+      background: #1e1e2f;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-size: 2.2rem;
+      font-weight: 700;
+      min-width: 130px;
+      box-shadow: inset 0 -4px 0 #00000055;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-small {
+      background: #f3b33d;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.1s ease;
+      border: 2px solid #ca8d2c;
+      color: #1e1e2f;
+      box-shadow: 0 4px 0 #9e6b1f;
+    }
+
+    .btn-small:hover {
+      background: #ffc152;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #9e6b1f;
+    }
+
+    .btn-small:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #9e6b1f;
+    }
+
+    #resetBtn {
+      background: #e2e2f0;
+      border-color: #9b9bbd;
+      box-shadow: 0 4px 0 #6a6a8b;
+      color: #1e1e2f;
+    }
+
+    /* quote / testimonial */
+    blockquote {
+      font-size: 1.6rem;
+      font-weight: 350;
+      background: #1e1e2f;
+      color: #faf9f6;
+      padding: 2rem 2.5rem;
+      border-radius: 50px 50px 50px 0;
+      margin: 2rem 0;
+      box-shadow: 20px 20px 0 #f3b33d;
+    }
+
+    blockquote p {
+      font-style: italic;
+    }
+
+    blockquote footer {
+      font-size: 1rem;
+      margin-top: 1rem;
+      color: #cfcfdd;
+    }
+
+    /* footer */
+    footer {
+      background: #1e1e2f;
+      color: #faf9f6;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-radius: 40px 40px 0 0;
+      margin-top: 3rem;
+    }
+
+    footer a {
+      color: #f3b33d;
+      text-decoration: underline;
+    }
+
+    /* responsive */
+    @media (max-width: 550px) {
+      nav {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .nav-links {
+        gap: 1.2rem;
+      }
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">✦ vivid.</div>
+      <div class="nav-links">
+        <a href="#home">home</a>
+        <a href="#features">craft</a>
+        <a href="#interactive">play</a>
+        <a href="#quote">words</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME SECTION (anchor) -->
+    <section id="home" class="container">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>crafted with<br>vanilla essence</h1>
+          <p>No frameworks, no libraries — just HTML, CSS, and pure JavaScript. One page, all substance.</p>
+          <a href="#features" class="btn">explore the layers</a>
+        </div>
+        <div class="hero-image">
+          <span>🧁</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="container">
+      <h2>✦ minimal / maximal</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>🌈</h3>
+          <h3>clean css</h3>
+          <p>modern flex/grid, custom properties, smooth transitions. only vanilla styles, no tailwind.</p>
+        </div>
+        <div class="card">
+          <h3>⚡</h3>
+          <h3>light js</h3>
+          <p>small interactive pieces below. dom updates, counters, and a tiny dark mode toggle.</p>
+        </div>
+        <div class="card">
+          <h3>📱</h3>
+          <h3>fluid</h3>
+          <p>fully responsive on any device, from tiny phones to wide screens. everything adapts.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ZONE (vanilla JS) -->
+    <section id="interactive" class="container interactive-box">
+      <h2 style="border-bottom-color: #1e1e2f;">🔮 interactive</h2>
+      <p style="margin-bottom: 2rem;">click the button — state is updated with plain javascript</p>
+
+      <!-- counter demo -->
+      <div class="click-counter">
+        <div class="counter-display" id="clickCountDisplay">0</div>
+        <div class="btn-group">
+          <button class="btn-small" id="incrementBtn">➕ increment</button>
+          <button class="btn-small" id="resetBtn" style="background:#dedef5;">⟲ reset</button>
+        </div>
+      </div>
+
+      <!-- extra: simple theme switcher (vanilla) -->
+      <div style="margin-top: 3rem; border-top: 2px solid #b0b0cf; padding-top: 2rem;">
+        <p style="margin-bottom: 1.5rem;"><strong>✨ dark accents toggle (css class switch)</strong></p>
+        <button class="btn-small" id="themeToggle" style="background:#1e1e2f; color:white; border-color:#2b2b4f; box-shadow:0 4px 0 #0a0a14;">toggle soft dark</button>
+        <p id="themeMessage" style="margin-top: 1rem; font-size:0.95rem;">click to swap background shades</p>
+      </div>
+    </section>
+
+    <!-- QUOTE SECTION -->
+    <section id="quote" class="container">
+      <blockquote>
+        <p>“Vanilla isn’t plain — it’s the foundation of every great flavor. This page loads fast and stays flexible.”</p>
+        <footer>— a happy coder, using just the platform</footer>
+      </blockquote>
+    </section>
+  </main>
+
+  <footer>
+    <p>✦ one page, pure vanilla ✦</p>
+    <p style="margin-top: 1.5rem; font-size: 0.9rem;">made with <a href="#">html</a> · <a href="#">css</a> · <a href="#">js</a><br>no frameworks, no build steps</p>
+  </footer>
+
+  <!-- vanilla JavaScript (no libraries) -->
+  <script>
+    (function() {
+      // ----- counter logic -----
+      let clickCount = 0;
+      const countDisplay = document.getElementById('clickCountDisplay');
+      const incrementBtn = document.getElementById('incrementBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      function updateCounterDisplay() {
+        if (countDisplay) countDisplay.innerText = clickCount;
+      }
+
+      if (incrementBtn) {
+        incrementBtn.addEventListener('click', function() {
+          clickCount++;
+          updateCounterDisplay();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+          clickCount = 0;
+          updateCounterDisplay();
+        });
+      }
+
+      // optional initial display (already 0)
+      updateCounterDisplay();
+
+      // ----- theme / background toggle (adds/removes a class on body) -----
+      const themeToggle = document.getElementById('themeToggle');
+      const themeMsg = document.getElementById('themeMessage');
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function() {
+          // toggle a class 'soft-dark' on body
+          document.body.classList.toggle('soft-dark');
+
+          // check if class is present and update message / button text
+          const isDark = document.body.classList.contains('soft-dark');
+          if (isDark) {
+            themeToggle.innerText = '☀️ light mode';
+            if (themeMsg) themeMsg.innerText = 'now with deeper background & muted tones';
+            // custom style for soft-dark (defined on the fly)
+          } else {
+            themeToggle.innerText = 'toggle soft dark';
+            if (themeMsg) themeMsg.innerText = 'back to fresh light mode';
+          }
+        });
+      }
+
+      // define the .soft-dark class dynamically via style injection (vanilla)
+      const styleSheet = document.createElement("style");
+      styleSheet.textContent = `
+        body.soft-dark {
+          background: #2b2b3a;
+          color: #f0f0fa;
+        }
+        body.soft-dark .card {
+          background: #35354b;
+          border-color: #4b4b70;
+          color: #f0f0fa;
+        }
+        body.soft-dark .card p {
+          color: #cfcff0;
+        }
+        body.soft-dark header {
+          background: rgba(30, 30, 47, 0.9);
+          border-bottom: 1px solid #4b4b70;
+        }
+        body.soft-dark .logo {
+          background: linear-gradient(145deg, #f3b33d, #ffd966);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+        body.soft-dark .nav-links a {
+          color: #efefff;
+        }
+        body.soft-dark blockquote {
+          background: #1b1b2c;
+          box-shadow: 20px 20px 0 #b8862c;
+        }
+        body.soft-dark .btn {
+          background: #f3b33d;
+          border-color: #d49b2f;
+          color: #1e1e2f;
+          box-shadow: 0 6px 0 #9e6b1f;
+        }
+        body.soft-dark .hero-image {
+          background: linear-gradient(145deg, #3d3d60, #2b2b45);
+        }
+        body.soft-dark .interactive-box {
+          background: #35354b;
+          border-color: #f3b33d;
+        }
+        body.soft-dark footer {
+          background: #161624;
+        }
+      `;
+      document.head.appendChild(styleSheet);
+
+      // ----- optional: close mobile menu, smooth anchor links -----
+      // also add a small easter egg: hover on card shows border
+      // (already via css, but extra vanilla js can be added)
+      // change background of footer year? no need — but we can show a dynamic year
+      const footer = document.querySelector('footer p:last-child');
+      if (footer) {
+        const year = new Date().getFullYear();
+        // just for fun, update nothing, but we could
+        // we keep it static but might inject year:
+        // not necessary, but demonstrates js: optional
+        // i'll keep it simple
+      }
+
+      // make sure any anchor links smooth (already via css but we add prevent default?)
+      // no need, scroll-behavior already smooth + basic anchors
+    })();
+  </script>
+
+  <!-- tiny extra: smooth scroll for older browsers? ignore, fine -->
+  <!-- completely vanilla, zero dependencies -->
+</body>
+</html>
